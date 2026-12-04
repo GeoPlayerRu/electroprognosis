@@ -25,3 +25,8 @@ exog: массив внешних переменных (в statsmodels).
 Тесты остатков: Ljung-Box (автокорреляция остатков), Jarque-Bera (нормальность).
 Если нужно сравнить качество прогноза на тесте, метрики (RMSE, MAPE) обычно считают отдельно, сравнивая forecast с фактическими значениями.
 
+* [Челябинск (CHEL)](https://github.com/GeoPlayerRu/electroprognosis/blob/main/SARIMAX/Копия_блокнота_SARIMAX_CHEL_ipynb_(3).ipynb)
+* [Киров (KIROV)](https://github.com/GeoPlayerRu/electroprognosis/blob/main/SARIMAX/Копия_блокнота_SARIMAX_KYROV_ipynb_(2).ipynb)
+* [Курган (kurgan)](https://github.com/GeoPlayerRu/electroprognosis/blob/main/SARIMAX/Копия_блокнота_SARIMAX3_kurgan_ipynb_ipynb.ipynb)
+* [Тюмень (tumen)](https://github.com/GeoPlayerRu/electroprognosis/blob/main/SARIMAX/Копия_блокнота_SARIMAX3_tumen_ipynb_ipynb.ipynb)
+* [Удмуртия (udmurt)](https://github.com/GeoPlayerRu/electroprognosis/blob/main/SARIMAX/Копия_блокнота_SARIMAX_udmurt_ipynb_(2).ipynb)
