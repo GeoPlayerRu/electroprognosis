@@ -9,6 +9,7 @@ from sklearn.compose import TransformedTargetRegressor
 import split
 
 LAG_DAYS = 1
+MIN_TRAIN_DAYS = 30      # минимум суток для обучения одной сети
 
 # Параметры и их обоснование - в ноутбуке (раздел «Параметры модели»).
 MLP_PARAMS = dict(hidden_layer_sizes=(128, 64), activation='relu', solver='adam',
@@ -51,9 +52,17 @@ def make_mlp(seed):
         transformer=StandardScaler())
 
 
-def _fit_predict(X, Y, train_idx, test_idx, n_seeds):
-    """Обучает n_seeds сетей на train_idx и усредняет их прогноз для test_idx."""
-    train_idx = train_idx[~np.isnan(X[train_idx]).any(axis=1)]    # дни без лага выбрасываем
+def _fit_predict(X, Y, train_idx, test_idx, n_seeds, usable=None):
+    """Обучает n_seeds сетей на train_idx и усредняет их прогноз для test_idx.
+
+    usable - булев массив по суткам: False = сутки нельзя использовать для обучения
+    (слишком много восстановленных часов). На прогноз это не влияет."""
+    ok = ~np.isnan(X[train_idx]).any(axis=1)                       # дни без лага выбрасываем
+    if usable is not None:
+        ok &= usable[train_idx]
+    train_idx = train_idx[ok]
+    if len(train_idx) < MIN_TRAIN_DAYS:
+        raise ValueError(f'слишком мало суток для обучения: {len(train_idx)} (нужно не меньше {MIN_TRAIN_DAYS})')
     with warnings.catch_warnings():
         warnings.simplefilter('ignore')
         preds = [make_mlp(s).fit(X[train_idx], Y[train_idx]).predict(X[test_idx])
@@ -62,7 +71,7 @@ def _fit_predict(X, Y, train_idx, test_idx, n_seeds):
 
 
 def rolling_forecast(days, X, Y, start=split.FORECAST_START, end=split.FORECAST_END,
-                     window_days=None, n_seeds=3, n_jobs=1, verbose=True):
+                     window_days=None, n_seeds=3, n_jobs=1, verbose=True, usable=None):
     """Скользящее окно: для каждых суток прогнозного периода модель обучается заново
     на всех суток до предыдущего дня включительно."""
     from joblib import Parallel, delayed
@@ -70,19 +79,19 @@ def rolling_forecast(days, X, Y, start=split.FORECAST_START, end=split.FORECAST_
     if verbose:
         print(f'Скользящее окно: {len(jobs)} суток x {n_seeds} сетей', flush=True)
     results = Parallel(n_jobs=n_jobs, verbose=5 if verbose else 0)(
-        delayed(_fit_predict)(X, Y, tr, np.array([i]), n_seeds) for i, tr in jobs)
+        delayed(_fit_predict)(X, Y, tr, np.array([i]), n_seeds, usable) for i, tr in jobs)
     test_idx = np.array([i for i, _ in jobs])
     return test_idx, np.vstack(results)
 
 
-def fixed_forecast(days, X, Y, start=split.FORECAST_START, end=split.FORECAST_END, n_seeds=3):
+def fixed_forecast(days, X, Y, start=split.FORECAST_START, end=split.FORECAST_END, n_seeds=3, usable=None):
     """Старая постановка: одно обучение на данных до начала прогнозного периода."""
     train_idx, test_idx = split.fixed_origin(days, start, end)
-    return test_idx, _fit_predict(X, Y, train_idx, test_idx, n_seeds)
+    return test_idx, _fit_predict(X, Y, train_idx, test_idx, n_seeds, usable)
 
 
 def cached_rolling(name, days, X, Y, start=split.FORECAST_START, end=split.FORECAST_END,
-                   window_days=None, n_seeds=3, n_jobs=1, cache_dir='results', recompute=False):
+                   window_days=None, n_seeds=3, n_jobs=1, cache_dir='results', recompute=False, usable=None):
     """rolling_forecast с кэшем на диске: повторный запуск ноутбука не пересчитывает модель."""
     import os
     os.makedirs(cache_dir, exist_ok=True)
@@ -91,6 +100,6 @@ def cached_rolling(name, days, X, Y, start=split.FORECAST_START, end=split.FOREC
         z = np.load(path)
         print('Загружено из кэша:', path)
         return z['test_idx'], z['pred']
-    test_idx, pred = rolling_forecast(days, X, Y, start, end, window_days, n_seeds, n_jobs)
+    test_idx, pred = rolling_forecast(days, X, Y, start, end, window_days, n_seeds, n_jobs, usable=usable)
     np.savez(path, test_idx=test_idx, pred=pred)
     return test_idx, pred

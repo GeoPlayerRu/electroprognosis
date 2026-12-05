@@ -1,0 +1,6 @@
+region,rows_in_file,duplicate_rows,hours_present,days_in_file,days_lt23,days_gt23,rows_outside_grid,days_absent,hours_filled,days_excluded_from_training,test_days_without_data,test_hours_excluded
+33_kyrov,39813,0,0-22,1731,0,0,0,0,0,0,0,1
+37_kurgan,39812,0,0-22,1731,1,0,0,0,1,0,0,1
+71_tumen,41664,0,0-23,1736,0,1736,1736,0,0,0,0,1
+75_chelyabinsk,39721,0,0-22,1727,0,0,0,0,0,0,0,1
+94_udmurtya,41664,0,0-23,1736,0,1736,1736,0,0,0,0,1

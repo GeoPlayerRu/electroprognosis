@@ -1,4 +1,1 @@
 region,reason
-37_kurgan,"ValueError: Неполные сутки (не 23 часов): [datetime.date(2022, 2, 15)]"
-71_tumen,"ValueError: Неполные сутки (не 23 часов): [datetime.date(2022, 1, 1), datetime.date(2022, 1, 2), datetime.date(2022, 1, 3), datetime.date(2022, 1, 4), datetime.date(2022, 1, 5)]"
-94_udmurtya,"ValueError: Неполные сутки (не 23 часов): [datetime.date(2022, 1, 1), datetime.date(2022, 1, 2), datetime.date(2022, 1, 3), datetime.date(2022, 1, 4), datetime.date(2022, 1, 5)]"
