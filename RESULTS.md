@@ -51,7 +51,7 @@
 | LightGBM | Бобыкин Владислав | копия в блокноте | копия в блокноте | нет (своя `regularize`) | да, переобучение каждые сутки | Top-1 и Top-3, без Top-5 | частично | сетка 24 часа с интерполяцией до 6 часов (в `lib` — 23 часа и заполнение прошлым значением); результаты сохранены только для Челябинска; числового файла нет |
 | XGBoost | Боже Игорь | да | да | да | да (`run_strict_all.py`) | Top-1/3/5 и MAPE пиков | да | в блокноте отбрасываются часы ≥ 23; пространственное сравнение — с переобучением раз в 7 суток |
 | Random Forest | Шишкин Кирилл | да | да | да | да (`RETRAIN_STEP = 1`) | Top-1/3/5 и MAPE пиков | да | `results/metrics.csv` из README в репозитории нет, числа лежат в `RESULTS.md` метода |
-| SARIMAX | Паршуков Антон | да | частично (импорт в 3 блокнотах из 5) | частично (импорт в 2 блокнотах из 5) | да | нет (в блокнотах «топ-10 % пиковых суток», «hit ±5 %») | частично | числового файла результатов нет |
+| SARIMAX | Паршуков Антон | да | да | частично (импорт в 2 блокнотах из 6) | да | Top-1/3/5 и MAPE пиков | да | час 23 у Тюмени и Удмуртии отбрасывается |
 | MLP | Веселов Фёдор | да | да | да, плюс приведение неполных суток в блокноте (`regularize_hourly`) | да | Top-1/3/5 и MAPE пиков | да | час 23 у Тюмени и Удмуртии отбрасывается |
 
 **Таблица «метод × MAE × Top-N × регион» на общем окне** — таблица 1 выше. Корректно сравнимы строки XGBoost, Random Forest и MLP: у них одинаковые период, сетка часов (0–22), расчёт метрик и план диспетчера. Строка LightGBM и результаты SARIMAX для сравнения не годятся (см. примечания к таблице 1).
@@ -63,7 +63,7 @@
 | LightGBM | числа не сохранены (есть график важности) | Spatial запускался для Челябинска | [`importance_local.png`](models/lightgbm/result/importance_local.png), [`importance_spatial.png`](models/lightgbm/result/importance_spatial.png), [`PROGNOZ_ELECTRO.ipynb`](models/lightgbm/PROGNOZ_ELECTRO.ipynb) | пространственный метод незначительно лучше на годовом горизонте. На месячном и недельном горизонтах результаты обоих методов полностью совпадают. Значительного преимущества одного метода нет. |
 | XGBoost | да | да: «+ соседи» и «общая» | [`spatial_metrics.csv`](models/xgboost/results/spatial_metrics.csv), [`spatial_diff_vs_local.csv`](models/xgboost/results/spatial_diff_vs_local.csv), [`report.md`](models/xgboost/report.md) | почти ничего не даёт: «+ соседи» с планом снижает MAPE на 0.018 п.п. (значимо, но практически ничтожно); «общая» без плана ухудшает Top-3 на 3.9 п.п. и Top-5 на 3.2 п.п. |
 | Random Forest | да, 5 регионов | да: единая модель на 5 регионах, прогноз для Челябинска | [`RESULTS.md`](models/random_forest/RESULTS.md) | почти без изменений: MAPE 1.35 % и в Local, и в Spatial; Top-1 17.3 → 18.9 %, Top-3 49.3 → 50.4 %, Top-5 69.0 → 69.9 % (один регион) |
-| SARIMAX | блокнот на каждый регион | не выполнено (технически применимо: признаки соседних регионов) | [блокноты](models/SARIMAX/) | вывод сделать нельзя |
+| SARIMAX | блокнот на каждый регион | да | [`results.docx`](models/SARIMAX/+.docx) | Пространственная модель (Spatial 5 reg) значительно превосходит локальную версию по всем ключевым метрикам точности, кроме RMSE. MAE (с 53,44 до 23,66), MAPE (с 1,1796% до 0,665%), ошибка в пиковые часы (с 1,89% до 0,597%). Показатели Top-1, Top-3 и Top-5 выросли на 0,604, 6,816 и 7,8 п.п. соответственно. RMSE (увеличилось на 2,93 МВт·ч) R² (с 0,9641 до 0,954) |
 | MLP | да, каждый регион — отдельная модель | не выполнено (технически применимо: признаки соседних регионов) | [`metrics.csv`](models/mlp/results/metrics.csv), [`report.md`](models/mlp/report.md) (раздел 6) | сделать вывод нельзя |
 
 ## 4. Ссылки на результаты
@@ -75,7 +75,7 @@
 | LightGBM | [`models/lightgbm/result/`](models/lightgbm/result/) | TODO | [README](models/lightgbm/README.md) | [PROGNOZ_ELECTRO.ipynb](models/lightgbm/PROGNOZ_ELECTRO.ipynb) |
 | XGBoost | [`models/xgboost/results/`](models/xgboost/results/) | [report.md](models/xgboost/report.md), [report.docx](models/xgboost/report.docx) | [README](models/xgboost/README.md) | [xgboost_forecast.ipynb](models/xgboost/xgboost_forecast.ipynb), [xgboost_spatial.ipynb](models/xgboost/xgboost_spatial.ipynb), [run_strict_all.py](models/xgboost/run_strict_all.py) |
 | Random Forest | TODO(папка `results/` в репозитории пуста) | [reports.docx](models/random_forest/reports.docx), [RESULTS.md](models/random_forest/RESULTS.md) | [README](models/random_forest/README.md) | [model.ipynb](models/random_forest/model.ipynb) |
-| SARIMAX | [`models/SARIMAX/results/`](models/SARIMAX/results/) | [results.docx](models/SARIMAX/results/results.docx) | [README](models/SARIMAX/README.md) | [SARIMAX_KYROV_ipynb_ (2).ipynb](<models/SARIMAX/SARIMAX_KYROV_ipynb_ (2).ipynb>), [SARIMAX3_kurgan_ipynb_.ipynb](models/SARIMAX/SARIMAX3_kurgan_ipynb_.ipynb), [SARIMAX3_tumen_ipynb_.ipynb](models/SARIMAX/SARIMAX3_tumen_ipynb_.ipynb), [SARIMAX_CHEL_ipynb_ (3).ipynb](<models/SARIMAX/SARIMAX_CHEL_ipynb_ (3).ipynb>), [SARIMAX_udmurt_ipynb_ (2).ipynb](<models/SARIMAX/SARIMAX_udmurt_ipynb_ (2).ipynb>) |
+| SARIMAX | [`models/SARIMAX/results/`](models/SARIMAX/results/) | [results.docx](models/SARIMAX/+.docx) | [README](models/SARIMAX/README.md) | [SARIMAX_KYROV_ipynb_ (2).ipynb](<models/SARIMAX/SARIMAX_KYROV_ipynb_ (2).ipynb>), [SARIMAX3_kurgan_ipynb_.ipynb](models/SARIMAX/SARIMAX3_kurgan_ipynb_.ipynb), [SARIMAX3_tumen_ipynb_.ipynb](models/SARIMAX/SARIMAX3_tumen_ipynb_.ipynb), [SARIMAX_CHEL_ipynb_ (3).ipynb](<models/SARIMAX/SARIMAX_CHEL_ipynb_ (3).ipynb>), [SARIMAX_udmurt_ipynb_ (2).ipynb](<models/SARIMAX/SARIMAX_udmurt_ipynb_ (2).ipynb>) |
 | MLP | [`models/mlp/results/`](models/mlp/results/) | [report.md](models/mlp/report.md) | [README](models/mlp/README.md) | [mlp_forecast.ipynb](models/mlp/mlp_forecast.ipynb) |
 
 **Общие артефакты:** [`lib/metrics.py`](lib/metrics.py), [`lib/preprocessing.py`](lib/preprocessing.py), [`lib/split.py`](lib/split.py), [`data/clean/`](data/clean/), [`data/raw/`](data/raw/), [`utils/`](utils/).
@@ -90,7 +90,7 @@
 - **Что не удалось и почему:**
   - Данных 2021 года в репозитории нет: обучение для 1.01.2025 идёт на 1096 сутках 2022–2024.
   - LightGBM: свои копии функций `lib`, 24-часовая сетка — сравнение с остальными методами некорректно.
-  - SARIMAX: нет `metrics.csv`, но есть *.docx, период не подтверждён; ссылки в `models/SARIMAX/README.md` указывают на неверные имена файлов.
+  - SARIMAX: нет `metrics.csv`, но есть +.docx, период не подтверждён; ссылки в `models/SARIMAX/README.md` указывают на неверные имена файлов.
   - Random Forest: папка `results/` в репозитории пуста, а README ссылается на `results/metrics.csv`; пространственная модель считалась только для Челябинска.
   - MLP: пространственный подход не реализован.
   - Данные: у Тюмени и Удмуртии 24 часа в сутках, у остальных 23; единое правило для часа 23 нужно согласовать (раздел 3 README).
