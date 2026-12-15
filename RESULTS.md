@@ -54,7 +54,7 @@
 | SARIMAX | Паршуков Антон | да | да | частично (импорт в 2 блокнотах из 6) | да | Top-1/3/5 и MAPE пиков | да | час 23 у Тюмени и Удмуртии отбрасывается |
 | MLP | Веселов Фёдор | да | да | да, плюс приведение неполных суток в блокноте (`regularize_hourly`) | да | Top-1/3/5 и MAPE пиков | да | час 23 у Тюмени и Удмуртии отбрасывается |
 
-**Таблица «метод × MAE × Top-N × регион» на общем окне** — таблица 1 выше. Корректно сравнимы строки XGBoost, Random Forest и MLP: у них одинаковые период, сетка часов (0–22), расчёт метрик и план диспетчера. Строка LightGBM и результаты SARIMAX для сравнения не годятся (см. примечания к таблице 1).
+**Таблица «метод × MAE × Top-N × регион» на общем окне** — таблица 1 выше. Корректно сравнимы строки XGBoost, Random Forest и MLP, SARIMAX: у них одинаковые период, сетка часов (0–22), расчёт метрик и план диспетчера. Строка LightGBM для сравнения не годится (см. примечания к таблице 1).
 
 ## 3. Сравнение по Задаче 2 (пространственный аспект)
 
@@ -75,7 +75,7 @@
 | LightGBM | [`models/lightgbm/result/`](models/lightgbm/result/) | TODO | [README](models/lightgbm/README.md) | [PROGNOZ_ELECTRO.ipynb](models/lightgbm/PROGNOZ_ELECTRO.ipynb) |
 | XGBoost | [`models/xgboost/results/`](models/xgboost/results/) | [report.md](models/xgboost/report.md), [report.docx](models/xgboost/report.docx) | [README](models/xgboost/README.md) | [xgboost_forecast.ipynb](models/xgboost/xgboost_forecast.ipynb), [xgboost_spatial.ipynb](models/xgboost/xgboost_spatial.ipynb), [run_strict_all.py](models/xgboost/run_strict_all.py) |
 | Random Forest | TODO(папка `results/` в репозитории пуста) | [reports.docx](models/random_forest/reports.docx), [RESULTS.md](models/random_forest/RESULTS.md) | [README](models/random_forest/README.md) | [model.ipynb](models/random_forest/model.ipynb) |
-| SARIMAX | [`models/SARIMAX/results/`](models/SARIMAX/results/) | [results.docx](models/SARIMAX/+.docx) | [README](models/SARIMAX/README.md) | [SARIMAX_KYROV_ipynb_ (2).ipynb](<models/SARIMAX/SARIMAX_KYROV_ipynb_ (2).ipynb>), [SARIMAX3_kurgan_ipynb_.ipynb](models/SARIMAX/SARIMAX3_kurgan_ipynb_.ipynb), [SARIMAX3_tumen_ipynb_.ipynb](models/SARIMAX/SARIMAX3_tumen_ipynb_.ipynb), [SARIMAX_CHEL_ipynb_ (3).ipynb](<models/SARIMAX/SARIMAX_CHEL_ipynb_ (3).ipynb>), [SARIMAX_udmurt_ipynb_ (2).ipynb](<models/SARIMAX/SARIMAX_udmurt_ipynb_ (2).ipynb>) |
+| SARIMAX | [`models/SARIMAX/results/`](models/SARIMAX/results/) | [results.docx](models/SARIMAX/+.docx) | [README](models/SARIMAX/README.md) | [SARIMAX_CHEL_SLIDE_FORECAST (2).ipynb](<models/SARIMAX/SARIMAX_CHEL_SLIDE_FORECAST (2).ipynb>), [SARIMAX_KYROV_SLIDE_FORECAST.ipynb](<models/SARIMAX/SARIMAX_KYROV_SLIDE_FORECAST.ipynb>), [SARIMAX_KURGAN_SLIDE_FORECAST_ipynb_ (1).ipynb](<models/SARIMAX/SARIMAX_KURGAN_SLIDE_FORECAST_ipynb_ (1).ipynb>), [SARIMAX_TUMEN_SLIDE_FORECAST.ipynb](<models/SARIMAX/SARIMAX_TUMEN_SLIDE_FORECAST.ipynb>), [SARIMAX__UDMURTYA_SLIDE_FORECAST (1).ipynb](<models/SARIMAX/SARIMAX__UDMURTYA_SLIDE_FORECAST (1).ipynb>), [Prostranstvennyi_SARIMAX_(1).ipynb](<models/SARIMAX/Prostranstvennyi_SARIMAX_(1).ipynb>) |
 | MLP | [`models/mlp/results/`](models/mlp/results/) | [report.md](models/mlp/report.md) | [README](models/mlp/README.md) | [mlp_forecast.ipynb](models/mlp/mlp_forecast.ipynb) |
 
 **Общие артефакты:** [`lib/metrics.py`](lib/metrics.py), [`lib/preprocessing.py`](lib/preprocessing.py), [`lib/split.py`](lib/split.py), [`data/clean/`](data/clean/), [`data/raw/`](data/raw/), [`utils/`](utils/).
