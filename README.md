@@ -113,12 +113,13 @@
 | Важность признаков: пространственно | LightGBM | `models/lightgbm/result/importance_spatial.png` | [importance_spatial.png](models/lightgbm/result/importance_spatial.png) |
 | Прогноз на год (график) | LightGBM | `models/lightgbm/result/forecast_year.png` | [forecast_year.png](models/lightgbm/result/forecast_year.png) |
 | Отчёт Random Forest | Random Forest | `models/random_forest/reports.docx` | [reports.docx](models/random_forest/reports.docx) |
-| Результаты SARIMAX (общие метрики) | SARIMAX | `models/SARIMAX/+.docx` | [results.docx](models/SARIMAX/+.docx) |
-| Результаты SARIMAX (метрики по Челябинску) | SARIMAX | `models/SARIMAX/results/chelyabinsk_metrics/` | [results.docx](<models/SARIMAX/results/chelyabinsk_metrics/>) |
-| Результаты SARIMAX (метрики по Тюмени) | SARIMAX | `models/SARIMAX/results/tumen_metrics/` | [results.docx](<models/SARIMAX/results/tumen_metrics/>) |
-| Результаты SARIMAX (метрики по Кирову) | SARIMAX | `models/SARIMAX/results/kyrov_metrics/` | [results.docx](<models/SARIMAX/results/kyrov_metrics/>) |
-| Результаты SARIMAX (метрики по Кургану) | SARIMAX | `models/SARIMAX/results/kurgan_metrics/` | [results.docx](<models/SARIMAX/results/kurgan_metrics/>) |
-| Результаты SARIMAX (метрики по Удмуртии) | SARIMAX | `models/SARIMAX/results/udmurtya_metrics/` | [results.docx](<models/SARIMAX/results/udmurtya_metrics/>) |
+| Результаты SARIMAX (общие метрики) | SARIMAX | `models/SARIMAX/+.docx` | [+.docx](models/SARIMAX/+.docx) |
+| Результаты SARIMAX (метрики по Челябинску) | SARIMAX | `models/SARIMAX/results/chelyabinsk_metrics/` | [chelyabinsk_metrics](<models/SARIMAX/results/chelyabinsk_metrics/>) |
+| Результаты SARIMAX (метрики по Тюмени) | SARIMAX | `models/SARIMAX/results/tumen_metrics/` | [tumen_metrics](<models/SARIMAX/results/tumen_metrics/>) |
+| Результаты SARIMAX (метрики по Кирову) | SARIMAX | `models/SARIMAX/results/kyrov_metrics/` | [kyrov_metrics](<models/SARIMAX/results/kyrov_metrics/>) |
+| Результаты SARIMAX (метрики по Кургану) | SARIMAX | `models/SARIMAX/results/kurgan_metrics/` | [kurgan_metrics](<models/SARIMAX/results/kurgan_metrics/>) |
+| Результаты SARIMAX (метрики по Удмуртии) | SARIMAX | `models/SARIMAX/results/udmurtya_metrics/` | [udmurtya_metrics](<models/SARIMAX/results/udmurtya_metrics/>) |
+| Результаты SARIMAX (метрики по Пространственному методу) | SARIMAX | `models/SARIMAX/results/prostranstvenyi_metrics/` | [prostranstvenyi_metrics](<models/SARIMAX/results/prostranstvenyi_metrics/>) |
 
 Блокноты SARIMAX по регионам: [SARIMAX_CHEL_ipynb_ (3).ipynb](<models/SARIMAX/SARIMAX_CHEL_ipynb_ (3).ipynb>), [SARIMAX_KYROV_ipynb_ (2).ipynb](<models/SARIMAX/SARIMAX_KYROV_ipynb_ (2).ipynb>), [SARIMAX_udmurt_ipynb_ (2).ipynb](<models/SARIMAX/SARIMAX_udmurt_ipynb_ (2).ipynb>), [SARIMAX3_kurgan_ipynb_.ipynb](models/SARIMAX/SARIMAX3_kurgan_ipynb_.ipynb), [SARIMAX3_tumen_ipynb_.ipynb](models/SARIMAX/SARIMAX3_tumen_ipynb_.ipynb).
 
