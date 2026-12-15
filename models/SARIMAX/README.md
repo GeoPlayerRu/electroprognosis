@@ -26,8 +26,9 @@ exog: массив внешних переменных (в statsmodels).
 Если нужно сравнить качество прогноза на тесте, метрики (RMSE, MAPE) обычно считают отдельно, сравнивая forecast с фактическими значениями.
 
 
-* [Челябинск (CHEL)](./SARIMAX_CHEL_ipynb_(3).ipynb)
-* [Киров (KIROV)](./SARIMAX_KYROV_ipynb_(2).ipynb)
-* [Курган (kurgan)](./SARIMAX3_kurgan_ipynb_ipynb.ipynb)
-* [Тюмень (tumen)](./SARIMAX3_tumen_ipynb_ipynb.ipynb)
-* [Удмуртия (udmurt)](./SARIMAX_udmurt_ipynb_(2).ipynb)
+* [Челябинск CHEL](<models/SARIMAX/SARIMAX_CHEL_SLIDE_FORECAST (2).ipynb>)
+* [Киров (KIROV)]((<models/SARIMAX/SARIMAX_KYROV_SLIDE_FORECAST.ipynb>))
+* [Курган (kurgan)](<models/SARIMAX/SARIMAX_KURGAN_SLIDE_FORECAST_ipynb_ (1).ipynb>)
+* [Тюмень (tumen)](<models/SARIMAX/SARIMAX_TUMEN_SLIDE_FORECAST.ipynb>)
+* [Удмуртия (udmurt)](<models/SARIMAX/SARIMAX__UDMURTYA_SLIDE_FORECAST (1).ipynb>)
+* [Пространственный (Prostranstvennyi)](<models/SARIMAX/Prostranstvennyi_SARIMAX_(1).ipynb>)
